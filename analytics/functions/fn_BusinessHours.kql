@@ -1,0 +1,9 @@
+// fn_BusinessHours(timestamp: datetime) -> bool
+// Returns true if the timestamp falls within defined business hours.
+// Status: Planned
+//
+// Usage: | extend InBusinessHours = fn_BusinessHours(TimeGenerated)
+//        | where not(InBusinessHours)  // alert on after-hours activity
+//
+// TODO: Adjust timezone offset for local time conversion
+// TODO: Define window (default: Mon-Fri 08:00-18:00 local)

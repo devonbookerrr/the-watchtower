@@ -1,0 +1,10 @@
+{
+  "comment": "Watchtower Playbook - Disable Entra User | Status: Planned",
+  "trigger": "High severity identity incident from Sentinel automation rule",
+  "steps": [
+    "Parse UserPrincipalName from incident entities",
+    "Call Graph API PATCH /users/{id} with accountEnabled: false",
+    "Add comment to Sentinel incident confirming account disabled",
+    "Notify SOC via Teams with user, action, and incident link"
+  ]
+}

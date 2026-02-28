@@ -1,0 +1,21 @@
+name: Legacy Authentication Sign-In Attempt
+severity: Medium
+status: Planned
+mitre:
+  tactic: Initial Access
+  technique: T1078.004
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes: [SigninLogs]
+queryFrequency: 1h
+queryPeriod: 1h
+suppressionDuration: 4h
+description: >
+  Detects sign-ins using legacy authentication protocols (SMTP, POP3, IMAP, Basic Auth).
+  These protocols do not support MFA and are a common initial access vector.
+  Should be near-zero if CA003 is enforced.
+query: |
+  // TODO: Filter SigninLogs where ClientAppUsed in legacy protocol list
+  // TODO: Include both successful (ResultType=0) and failed attempts
+  // TODO: Exclude fn_ServiceAccounts() for known legacy-auth service identities
+  // TODO: Project: UserPrincipalName, ClientAppUsed, IPAddress, ResultType, TimeGenerated

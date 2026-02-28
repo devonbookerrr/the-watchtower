@@ -1,0 +1,22 @@
+name: Cron Job Created or Modified
+severity: Medium
+status: Planned
+mitre:
+  tactic: Persistence
+  technique: T1053.003
+requiredDataConnectors:
+  - connectorId: AzureMonitorAgent
+    dataTypes: [AuditdLinux]
+queryFrequency: 15m
+queryPeriod: 15m
+suppressionDuration: 2h
+description: >
+  Detects creation or modification of cron jobs via auditd. Cron is a common
+  persistence mechanism. Alerts on crontab writes that do not originate from
+  a known admin account during business hours.
+query: |
+  // TODO: Filter AuditdLinux for syscall=openat targeting /var/spool/cron/ or /etc/cron*
+  // TODO: Filter for write-mode access (flags O_WRONLY or O_RDWR)
+  // TODO: Exclude known admin accounts via fn_ServiceAccounts()
+  // TODO: Flag writes outside fn_BusinessHours() at higher severity
+  // TODO: Project: AuditUser, ProcessName, FilePath, Timestamp, Computer

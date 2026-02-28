@@ -1,0 +1,22 @@
+name: Privileged Role Assigned Outside PIM
+severity: High
+status: Planned
+mitre:
+  tactic: Persistence
+  technique: T1098
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes: [AuditLogs]
+queryFrequency: 5m
+queryPeriod: 5m
+suppressionDuration: 1h
+description: >
+  Detects when a privileged Entra ID role is assigned as a permanent active
+  assignment rather than through PIM. Any permanent privileged role assignment
+  outside the documented break-glass account is a policy violation.
+query: |
+  // TODO: Filter AuditLogs for OperationName = "Add member to role"
+  // TODO: Confirm assignment is NOT a PIM-eligible assignment via AdditionalDetails
+  // TODO: Cross-reference against fn_PrivilegedRoles() list
+  // TODO: Exclude documented break-glass account UPN
+  // TODO: Project: InitiatedBy, TargetUser, RoleName, AssignmentType, TimeGenerated

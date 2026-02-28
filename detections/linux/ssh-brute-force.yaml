@@ -1,0 +1,21 @@
+name: SSH Brute Force - Failed Login Spike
+severity: Medium
+status: Planned
+mitre:
+  tactic: Credential Access
+  technique: T1110.001
+requiredDataConnectors:
+  - connectorId: AzureMonitorAgent
+    dataTypes: [Syslog]
+queryFrequency: 5m
+queryPeriod: 5m
+suppressionDuration: 1h
+description: >
+  Detects a high volume of SSH authentication failures from a single source IP
+  within a short window. Threshold is 20 failures in 5 minutes.
+query: |
+  // TODO: Filter Syslog for Facility=auth, messages matching "Failed password" or "Invalid user"
+  // TODO: Parse source IP from message field
+  // TODO: Count failures per source IP in 5-minute window
+  // TODO: Flag where count >= 20
+  // TODO: Project: SourceIP, FailureCount, TargetUsernames, TimeWindow, Computer

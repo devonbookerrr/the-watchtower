@@ -1,0 +1,21 @@
+name: AIDE File Integrity Check Failure
+severity: High
+status: Planned
+mitre:
+  tactic: Defense Evasion
+  technique: T1036
+requiredDataConnectors:
+  - connectorId: AzureMonitorAgent
+    dataTypes: [Syslog]
+queryFrequency: 1h
+queryPeriod: 1h
+suppressionDuration: 24h
+description: >
+  Detects when the daily AIDE integrity check reports a change to a monitored
+  file. Any reported change outside a documented change window is an indicator
+  of tampering or unauthorized modification.
+query: |
+  // TODO: Filter Syslog for AIDE output messages indicating changed files
+  // TODO: Parse affected file paths and change type (added/modified/removed)
+  // TODO: Flag changes to /etc/, /bin/, /sbin/, /usr/bin/ at Critical severity
+  // TODO: Project: AffectedFiles, ChangeType, AIDeRunTime, Computer

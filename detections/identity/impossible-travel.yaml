@@ -1,0 +1,23 @@
+name: Impossible Travel Sign-In
+severity: High
+status: Planned
+mitre:
+  tactic: Initial Access
+  technique: T1078
+  subtechnique: T1078.004
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes: [SigninLogs]
+queryFrequency: 1h
+queryPeriod: 2h
+suppressionDuration: 5h
+description: >
+  Detects sign-ins from two geographically distant locations within a window
+  that makes physical travel impossible. Filters known VPN egress IPs and
+  service accounts to reduce false positives.
+query: |
+  // TODO: Join SigninLogs on same UserPrincipalName within 2h window
+  // TODO: Calculate distance between LocationDetails.geoCoordinates
+  // TODO: Flag where distance > threshold and time delta < travel_time
+  // TODO: Exclude fn_KnownVPNRanges() and fn_ServiceAccounts()
+  // TODO: Project: UserPrincipalName, Location1, Location2, TimeDelta, DistanceKm

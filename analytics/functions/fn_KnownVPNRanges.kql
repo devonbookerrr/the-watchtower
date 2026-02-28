@@ -1,0 +1,14 @@
+// fn_KnownVPNRanges()
+// Returns known VPN and corporate egress IP ranges for exclusion in behavioral rules.
+// Status: Planned
+//
+// Usage: SigninLogs | where IPAddress !in (fn_KnownVPNRanges())
+//
+// TODO: Populate with actual VPN egress IPs
+// TODO: Consider storing in a Watchlist for updates without rule redeployment
+
+let KnownVPNRanges = datatable(IPRange: string)
+[
+  // "203.0.113.1"  // Example - replace with actual IPs
+];
+KnownVPNRanges

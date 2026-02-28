@@ -1,0 +1,19 @@
+// fn_PrivilegedRoles()
+// Returns Entra ID roles treated as privileged for alerting purposes.
+// Status: Planned
+//
+// Usage: AuditLogs | where TargetRole in (fn_PrivilegedRoles())
+
+let PrivilegedRoles = datatable(RoleName: string)
+[
+  "Global Administrator",
+  "Security Administrator",
+  "Exchange Administrator",
+  "User Access Administrator",
+  "SharePoint Administrator",
+  "Privileged Role Administrator",
+  "Privileged Authentication Administrator",
+  "Application Administrator",
+  "Cloud Application Administrator"
+];
+PrivilegedRoles

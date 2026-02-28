@@ -1,0 +1,20 @@
+name: Conditional Access Policy Modified
+severity: High
+status: Planned
+mitre:
+  tactic: Defense Evasion
+  technique: T1556
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes: [AuditLogs]
+queryFrequency: 5m
+queryPeriod: 5m
+suppressionDuration: 0h
+description: >
+  Detects any create, update, or delete operation against a Conditional Access policy.
+  CA policy changes can weaken the identity perimeter and should always be reviewed.
+query: |
+  // TODO: Filter AuditLogs for OperationName containing "conditional access policy"
+  // TODO: Parse TargetResources for policy name and modified properties
+  // TODO: Join with SigninLogs to pull initiating admin last sign-in context
+  // TODO: Project: InitiatedBy, PolicyName, OperationType, ChangedProperties, TimeGenerated

@@ -1,0 +1,21 @@
+name: New Local User Account Created
+severity: High
+status: Planned
+mitre:
+  tactic: Persistence
+  technique: T1136.001
+requiredDataConnectors:
+  - connectorId: AzureMonitorAgent
+    dataTypes: [Syslog]
+queryFrequency: 5m
+queryPeriod: 5m
+suppressionDuration: 1h
+description: >
+  Detects creation of a new local user account on the Ubuntu node. Any new
+  account outside of the documented provisioning process is a potential
+  persistence indicator.
+query: |
+  // TODO: Filter Syslog for "new user:" or "useradd" messages
+  // TODO: Parse new username and UID from message
+  // TODO: Flag UID < 1000 (system account range) at Critical severity
+  // TODO: Project: CreatedBy, NewUsername, NewUID, Shell, HomeDir, TimeGenerated, Computer

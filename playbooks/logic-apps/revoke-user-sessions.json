@@ -1,0 +1,10 @@
+{
+  "comment": "Watchtower Playbook - Revoke User Sessions | Status: Planned",
+  "trigger": "MFA fatigue or impossible travel incident from Sentinel automation rule",
+  "steps": [
+    "Parse UserPrincipalName from incident entities",
+    "Call Graph API POST /users/{id}/revokeSignInSessions",
+    "Add comment to Sentinel incident confirming token revocation",
+    "Send email to user explaining sessions were revoked and why"
+  ]
+}

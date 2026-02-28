@@ -1,0 +1,9 @@
+{
+  "comment": "Watchtower Playbook - Notify SOC via Teams | Status: Planned",
+  "trigger": "Any High or Critical Sentinel incident",
+  "steps": [
+    "Format adaptive card: incident title, severity, entities, Sentinel link",
+    "Post to SOC Teams channel via incoming webhook",
+    "Add comment to incident confirming notification sent"
+  ]
+}

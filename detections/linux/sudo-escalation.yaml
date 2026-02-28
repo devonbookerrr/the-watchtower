@@ -1,0 +1,23 @@
+name: Sudo Privilege Escalation
+severity: High
+status: Planned
+mitre:
+  tactic: Privilege Escalation
+  technique: T1548.003
+requiredDataConnectors:
+  - connectorId: AzureMonitorAgent
+    dataTypes: [Syslog]
+queryFrequency: 15m
+queryPeriod: 15m
+suppressionDuration: 2h
+description: >
+  Detects use of sudo to execute commands as root. Tracks which commands are
+  run with elevated privileges and flags patterns inconsistent with normal
+  administrative activity - particularly commands that spawn shells or modify
+  security-sensitive files.
+query: |
+  // TODO: Filter Syslog for Facility=authpriv containing "sudo:"
+  // TODO: Parse username, command, and working directory
+  // TODO: Flag high-risk commands: bash, sh, python, chmod, chown, passwd, visudo
+  // TODO: Flag failed sudo attempts (wrong password or not in sudoers)
+  // TODO: Project: Username, Command, WorkingDir, Result, TimeGenerated, Computer

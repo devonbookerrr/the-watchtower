@@ -1,0 +1,22 @@
+name: MFA Fatigue - Repeated MFA Prompts
+severity: High
+status: Planned
+mitre:
+  tactic: Credential Access
+  technique: T1621
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes: [SigninLogs]
+queryFrequency: 30m
+queryPeriod: 1h
+suppressionDuration: 2h
+description: >
+  Detects a high volume of MFA push notifications sent to a single user in a
+  short window, consistent with MFA fatigue (prompt bombing) attacks. Targets
+  users receiving 10+ prompts in 30 minutes with no successful MFA completion.
+query: |
+  // TODO: Filter SigninLogs for ResultType in (50074, 50076) - MFA notification sent
+  // TODO: Count MFA attempts per UserPrincipalName in 30-minute window
+  // TODO: Flag where count >= 10 and no successful sign-in follows
+  // TODO: Exclude fn_ServiceAccounts()
+  // TODO: Project: UserPrincipalName, AttemptCount, FirstAttempt, LastAttempt, SourceIPs

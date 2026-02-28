@@ -1,0 +1,23 @@
+name: Outbound Traffic to Known Malicious IP
+severity: High
+status: Planned
+mitre:
+  tactic: Command and Control
+  technique: T1071
+requiredDataConnectors:
+  - connectorId: AzureFirewalls
+    dataTypes: [AzureDiagnostics]
+  - connectorId: MicrosoftThreatIntelligence
+    dataTypes: [ThreatIntelligenceIndicator]
+queryFrequency: 15m
+queryPeriod: 15m
+suppressionDuration: 4h
+description: >
+  Detects outbound traffic from any spoke resource to an IP on the Microsoft
+  Threat Intelligence feed. Allowed outbound to a known-bad IP indicates a
+  potential C2 channel and is flagged at Critical.
+query: |
+  // TODO: Join AzureDiagnostics outbound traffic with ThreatIntelligenceIndicator on DestinationIP
+  // TODO: Include both Action=Allow and Action=Deny for full visibility
+  // TODO: Flag Action=Allow at Critical severity (firewall policy gap)
+  // TODO: Project: SourceIP, DestinationIP, ThreatType, Action, BytesSent, TimeGenerated
